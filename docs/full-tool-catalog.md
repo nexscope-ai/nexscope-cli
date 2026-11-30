@@ -1,8 +1,8 @@
 # Complete tool catalog
 
-The current source snapshot contains **757 MCP tools**. It preserves the
+The current source snapshot contains **776 MCP tools**. It preserves the
 576-tool baseline and adds 159 Amazon Selling Partner API tools from the
-deployed backend contract, plus the 22 DataForSEO and GitHub tools below. The production call checks covered representative
+deployed backend contract, plus 22 DataForSEO and GitHub tools and 19 trademark, design and social research entries. The research update also refreshes seven existing tools. The production call checks covered representative
 REST and MCP operations. Discover current availability with your own connection.
 
 Amazon Seller operations use a Nexscope API key and, where required, an owned
@@ -137,9 +137,9 @@ declare one. The two packaged comparison adapters additionally map their script
 to the original research route. Missing public bindings remain unknown; the CLI
 never guesses a REST path or claims to bundle every proprietary Skill instruction.
 
-All 757 input schemas are checked, and all names/arguments are exercised through
+All 776 input schemas are checked, and all names/arguments are exercised through
 the injected MCP transport. JSON/SSE framing, pagination, redirects, scope gates,
 business errors, redaction and uncertain-result handling have regressions.
-These checks are not 757 live billable acceptance tests. The previously recorded
+These checks are not 776 live billable acceptance tests. The previously recorded
 real search `13007`, successful-search continuation and independent billing gates
 remain explicitly unaccepted until verified separately.
