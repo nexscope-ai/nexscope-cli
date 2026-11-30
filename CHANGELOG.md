@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.1.7
 
+- Add 21 DataForSEO tools and GitHub Repository Search with production API paths and billing guidance.
+- Document free result readback for the asynchronous DataForSEO tools.
 - Add all 159 Amazon Selling Partner API tools to offline discovery and validation.
 
 ## 0.1.6

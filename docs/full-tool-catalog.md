@@ -1,8 +1,8 @@
 # Complete tool catalog
 
-The current source snapshot contains **735 MCP tools**. It preserves the
+The current source snapshot contains **757 MCP tools**. It preserves the
 576-tool baseline and adds 159 Amazon Selling Partner API tools from the
-deployed backend contract. The production call checks covered representative
+deployed backend contract, plus the 22 DataForSEO and GitHub tools below. The production call checks covered representative
 REST and MCP operations. Discover current availability with your own connection.
 
 Amazon Seller operations use a Nexscope API key and, where required, an owned
@@ -29,6 +29,29 @@ validation supports JSON Schema composition, required groups and nested values.
 External schema references are refused. A compatibility adapter converts only
 numeric schema bounds affected by the Java Long serializer; identifiers, enums
 and input values are never converted.
+
+## DataForSEO and GitHub repository search
+
+```sh
+nexscope tools list --search seo
+nexscope tools describe nexscope_seo_bing_serp
+nexscope tools call nexscope_seo_bing_serp keyword="desk lamp" --dry-run
+nexscope tools describe social_github_repository_search
+```
+
+The 21 DataForSEO tools cover search results, business profiles and reviews,
+domain technology and ownership, brand mentions, travel listings, and SERP AI
+summaries. The server settles charges from the actual provider cost using the
+configured pricing rules. Check `data.usage.billingStatus` and
+`data.usage.chargedCredits` in the result. For a queued call, keep the
+`data.callId` and look it up with `nexscope_seo_call_result`. This readback is
+free. Reuse the original call ID when checking status.
+
+GitHub Repository Search uses the public REST route
+`POST /social/github/search/repositories` and the MCP tool
+`social_github_repository_search`. A successful search costs 10 credits.
+
+[Request and response examples](https://github.com/nexscope-ai/nexscope-ecommerce-api/commit/5b0da33f5ab040da2fe492a68bbfd3682ca72979).
 
 ## WooCommerce public store data
 
@@ -114,9 +137,9 @@ declare one. The two packaged comparison adapters additionally map their script
 to the original research route. Missing public bindings remain unknown; the CLI
 never guesses a REST path or claims to bundle every proprietary Skill instruction.
 
-All 735 input schemas are checked, and all names/arguments are exercised through
+All 757 input schemas are checked, and all names/arguments are exercised through
 the injected MCP transport. JSON/SSE framing, pagination, redirects, scope gates,
 business errors, redaction and uncertain-result handling have regressions.
-These checks are not 735 live billable acceptance tests. The previously recorded
+These checks are not 757 live billable acceptance tests. The previously recorded
 real search `13007`, successful-search continuation and independent billing gates
 remain explicitly unaccepted until verified separately.

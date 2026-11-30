@@ -77,7 +77,7 @@ def peer(mode='success'):
 class ToolTests(unittest.TestCase):
     def test_complete_snapshot_has_all_tool_families(self):
         value = tools.catalog()
-        self.assertEqual(len(value['tools']), 735)
+        self.assertEqual(len(value['tools']), 757)
         self.assertEqual(value['sha256'], tools.digest(value['tools']))
         names = {t['name'] for t in value['tools']}
         for name in ('nexscope_amazon_search', 'nexscope_data_alibaba1688_invoice_apply',
@@ -85,7 +85,7 @@ class ToolTests(unittest.TestCase):
             self.assertIn(name, names)
 
     @unittest.skipUnless(HAS_SCHEMA, 'Install the declared JSON Schema dependency')
-    def test_all_735_input_schemas_validate_without_network(self):
+    def test_all_757_input_schemas_validate_without_network(self):
         from jsonschema import Draft202012Validator
         with patch.object(socket.socket, 'connect', side_effect=AssertionError('Network forbidden')):
             for tool in tools.catalog()['tools']:
@@ -129,13 +129,13 @@ class ToolTests(unittest.TestCase):
                 args.tool_action, args.live, args.search = 'list', False, 'amazon'
                 result = tools.command(args)
                 self.assertGreater(result['matched'], 2)
-                self.assertEqual(result['total'], 735)
+                self.assertEqual(result['total'], 757)
             self.assertFalse((Path(directory) / 'new').exists())
 
     def test_json_initialize_paginated_discovery_sse_result_and_budget(self):
         with peer() as records:
             with McpSession(AuthContext('env-api-key', 'https://example.invalid', 'fixture-api-key')) as session:
-                self.assertEqual(len(session.tools()), 735)
+                self.assertEqual(len(session.tools()), 757)
                 self.assertFalse(session.call('nexscope_amazon_search', {'keyword': 'fixture'})['isError'])
                 with self.assertRaises(McpFailure):
                     session.call('nexscope_amazon_search', {'keyword': 'fixture'})
@@ -149,7 +149,7 @@ class ToolTests(unittest.TestCase):
                 result = session.request('tools/call', {'name': tool['name'], 'arguments': {'fixtureIndex': index}})
                 self.assertEqual(result['structuredContent']['data']['tool'], tool['name'])
                 self.assertEqual(records[-1][0]['params']['arguments'], {'fixtureIndex': index})
-            self.assertEqual(len(records), 735)
+            self.assertEqual(len(records), 757)
 
     def test_http_failures_cursor_loops_and_disconnect_do_not_replay(self):
         for mode, kind in [('redirect', 'HTTP_ERROR'), ('forbidden', 'PERMISSION_DENIED'),
@@ -264,6 +264,29 @@ class ToolTests(unittest.TestCase):
         for tool in tools.catalog()['tools']:
             self.assertEqual(contract['toolBindings'][tool['name']]['inputSchemaSha256'], tools.digest(tool['inputSchema']))
         self.assertEqual(contract['routes']['amazon-search']['research'], '/api/v1/tools/research/amazon/search')
+
+    def test_dataforseo_increment_preserves_paid_submit_and_free_readback(self):
+        from importlib.resources import files
+        contract = json.loads(files('nexscope_cli').joinpath('api-contract.json').read_text(encoding='utf-8'))
+        update = next(item for item in contract['toolCatalog']['incrementalUpdates']
+                      if item.get('backendRevision') == '8d4502b9ea193bc2f316e9df003a3b78cd7dc3ac')
+        bindings = {name: contract['toolBindings'][name] for name in update['tools']}
+        github = bindings.pop('social_github_repository_search')
+        self.assertEqual(github['publicEndpoint'], '/social/github/search/repositories')
+        self.assertEqual(github['billing']['creditsPerRequest'], 10)
+        self.assertNotIn('taskResultEndpoint', github)
+        self.assertEqual(len(bindings), 21)
+        self.assertEqual(sum('taskResultEndpoint' in binding for binding in bindings.values()), 14)
+        for binding in bindings.values():
+            slug = binding['slug']
+            with self.subTest(slug=slug):
+                self.assertEqual(binding['publicEndpoint'], f'/api/skill-api/v1/skills/{slug}/run')
+                self.assertEqual(binding['billing']['mode'], 'actual-provider-cost')
+                self.assertIsNone(binding['billing']['creditsPerRequest'])
+                if 'taskResultEndpoint' in binding:
+                    self.assertEqual(binding['taskResultEndpoint'], f'/api/skill-api/v1/skills/{slug}/tasks/{{taskId}}')
+                    self.assertEqual(binding['mcpResultTool'], 'nexscope_seo_call_result')
+                    self.assertEqual(binding['billing']['resultReadbackCredits'], 0)
 
     def test_ebay_snapshot_does_not_advertise_retired_sold_filter(self):
         catalog = tools.catalog()

@@ -9,10 +9,10 @@
         "scripts/amazon_search.py"
       ],
       "files": {
-        "SKILL.md": "7be8608b62f0340927bdee53d0c1fb13768670cd1bccc358d0f61c58d45a460d",
+        "SKILL.md": "d919645b0131a2c74712f1fbdaac488a316666acf4904a637599b8d357d311c7",
         "references/api.md": "ac2f6764ddafbd4ab0e19cb5f3cfe37838ebd76879c604ad62c40a4dcd6e77ea",
-        "requirements.txt": "fb8676865aff711d21b0a7e42cad8c53c559949874152aa7bfc52f57a8846327",
-        "scripts/amazon_search.py": "a1be0e77d982b9f2322d3462a7f8765f1a81a333efa90f42f81ae10a817e2d67"
+        "requirements.txt": "b110914c02bf5a35bcbf9eb9e3feac299da78f2935c28d50ed2d643dbbf67b77",
+        "scripts/amazon_search.py": "e21bf94671a7f0fc6be3a9729923038d7ca0b7c1da2f9248a64e44ca80e88686"
       },
       "available": true,
       "sourceRevision": "742ccef80fc605842b0249864051e4f690adcabb",
@@ -46,10 +46,10 @@
         "scripts/amazon_product_detail.py"
       ],
       "files": {
-        "SKILL.md": "19500bfbab71117e8f88f6633cd2e29a075d920d651bf9a686c7223a6b497a6e",
+        "SKILL.md": "412d62053d7a74e68f3e7fd969b5175f13963f22f50dd56f90855d73cdfaee72",
         "references/api.md": "2ad537d7861e650a1ec195791e7aa488614132e1305473c53af0c7a63f4d0d59",
-        "requirements.txt": "fb8676865aff711d21b0a7e42cad8c53c559949874152aa7bfc52f57a8846327",
-        "scripts/amazon_product_detail.py": "3f1726ada4bc36667ced4cb283a35e9cb57b4ffb9696e9023eb8b71239dbfef9"
+        "requirements.txt": "b110914c02bf5a35bcbf9eb9e3feac299da78f2935c28d50ed2d643dbbf67b77",
+        "scripts/amazon_product_detail.py": "8fd5f217eb4b6fe73d05bf93e526c56d9a7d2bbde84e3740ddb0719e733da00b"
       },
       "available": true,
       "sourceRevision": "742ccef80fc605842b0249864051e4f690adcabb",

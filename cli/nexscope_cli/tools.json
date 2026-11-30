@@ -2,7 +2,7 @@
   "schemaVersion": "nexscope.tools.v1",
   "source": "https://test-claw-callback.nexscope.ai",
   "fetchedAt": "2026-10-26T13:38:34.013731+00:00",
-  "sha256": "aad5a2641d243df313b1daeb4506ef5fa6a38a9fe4dbaf892654c91d005c0d11",
+  "sha256": "f9e2397b837e55b3b48472306431953de91eb6bba6768f4ab69429e909f1d846",
   "tools": [
     {
       "name": "nexscope_1688_product_billboard",
@@ -77491,6 +77491,78 @@
       }
     },
     {
+      "name": "nexscope_seo_baidu_serp",
+      "title": "BAIDU Organic SERP",
+      "description": "Bounded baidu organic search results with observed ranking and source URLs. Fixed market, standard priority, one task and at most eight reads.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "keyword"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "_meta": {
+        "nexscope/billing": {
+          "consumesCredits": true,
+          "instruction": "Check current pricing before execution. Do not automatically retry a paid call."
+        },
+        "nexscope/inputExamples": [
+          {
+            "keyword": "台灯"
+          }
+        ],
+        "nexscope/examplesAreIllustrative": true
+      }
+    },
+    {
+      "name": "nexscope_seo_bing_serp",
+      "title": "BING Organic SERP",
+      "description": "Bounded bing organic search results with observed ranking and source URLs. Fixed market, standard priority, one task and at most eight reads.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "keyword"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "_meta": {
+        "nexscope/billing": {
+          "consumesCredits": true,
+          "instruction": "Check current pricing before execution. Do not automatically retry a paid call."
+        },
+        "nexscope/inputExamples": [
+          {
+            "keyword": "desk lamp"
+          }
+        ],
+        "nexscope/examplesAreIllustrative": true
+      }
+    },
+    {
       "name": "nexscope_seo_call_result",
       "title": "Nexscope seo call result",
       "description": "Retrieve a previously accepted SEO call owned by you. Uses the original slug and callId. Never sends provider requests or charges credits. Available for original calls after live publication is disabled.",
@@ -78169,6 +78241,42 @@
       }
     },
     {
+      "name": "nexscope_seo_domain_technologies",
+      "title": "Domain Technologies",
+      "description": "Bounded technology observations for one public domain. One Live request; no contact details or arbitrary filters.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 253
+          }
+        },
+        "required": [
+          "domain"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "_meta": {
+        "nexscope/billing": {
+          "consumesCredits": true,
+          "instruction": "Check current pricing before execution. Do not automatically retry a paid call."
+        },
+        "nexscope/inputExamples": [
+          {
+            "domain": "example.com"
+          }
+        ],
+        "nexscope/examplesAreIllustrative": true
+      }
+    },
+    {
       "name": "nexscope_seo_domain_traffic_history",
       "title": "Historical Multi-Domain Traffic Comparison",
       "description": "Historical Multi-Domain Traffic Comparison. Bounded Google database facts; estimated traffic is not measured visits. One fixed Live POST, no pagination. Unknown fields and missing values are explicit. Execution and publication remain unapproved. Successful completed results remain available in owner call history. Seven-day source-freshness rules apply only to dependent requests.",
@@ -78227,6 +78335,457 @@
               "other.com"
             ],
             "toMonth": "2026-03"
+          }
+        ],
+        "nexscope/examplesAreIllustrative": true
+      }
+    },
+    {
+      "name": "nexscope_seo_domain_whois",
+      "title": "Domain Whois Overview",
+      "description": "Bounded Domain Whois Overview observations. One Live request and fixed result limit; upstream costs remain unapproved.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          }
+        },
+        "required": [
+          "domain"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "_meta": {
+        "nexscope/billing": {
+          "consumesCredits": true,
+          "instruction": "Check current pricing before execution. Do not automatically retry a paid call."
+        },
+        "nexscope/inputExamples": [
+          {
+            "domain": "example.com"
+          }
+        ],
+        "nexscope/examplesAreIllustrative": true
+      }
+    },
+    {
+      "name": "nexscope_seo_domains_by_technology",
+      "title": "Domains by Technology",
+      "description": "Bounded Domains by Technology observations. One Live request and fixed result limit; upstream costs remain unapproved.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "technology": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          }
+        },
+        "required": [
+          "technology"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "_meta": {
+        "nexscope/billing": {
+          "consumesCredits": true,
+          "instruction": "Check current pricing before execution. Do not automatically retry a paid call."
+        },
+        "nexscope/inputExamples": [
+          {
+            "technology": "Shopify"
+          }
+        ],
+        "nexscope/examplesAreIllustrative": true
+      }
+    },
+    {
+      "name": "nexscope_seo_google_business_extended_reviews",
+      "title": "Google Business Extended Reviews",
+      "description": "Bounded Google extended business review observations. Fixed US/en standard-priority task; missing review fields remain explicit.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "placeId": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 160
+          },
+          "cid": {
+            "type": "string",
+            "pattern": "^[0-9]{1,20}$"
+          },
+          "keyword": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [],
+        "oneOf": [
+          {
+            "required": [
+              "placeId"
+            ]
+          },
+          {
+            "required": [
+              "cid"
+            ]
+          },
+          {
+            "required": [
+              "keyword"
+            ]
+          }
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "_meta": {
+        "nexscope/billing": {
+          "consumesCredits": true,
+          "instruction": "Check current pricing before execution. Do not automatically retry a paid call."
+        },
+        "nexscope/inputExamples": [
+          {
+            "placeId": "ChIJ0123456789"
+          }
+        ],
+        "nexscope/examplesAreIllustrative": true
+      }
+    },
+    {
+      "name": "nexscope_seo_google_business_info",
+      "title": "Google Business Info",
+      "description": "Bounded Google business info observations. Fixed US/en standard-priority task; no contact details or user-supplied depth.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "placeId": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 160
+          },
+          "cid": {
+            "type": "string",
+            "pattern": "^[0-9]{1,20}$"
+          },
+          "keyword": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [],
+        "oneOf": [
+          {
+            "required": [
+              "placeId"
+            ]
+          },
+          {
+            "required": [
+              "cid"
+            ]
+          },
+          {
+            "required": [
+              "keyword"
+            ]
+          }
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "_meta": {
+        "nexscope/billing": {
+          "consumesCredits": true,
+          "instruction": "Check current pricing before execution. Do not automatically retry a paid call."
+        },
+        "nexscope/inputExamples": [
+          {
+            "cid": "123456789"
+          }
+        ],
+        "nexscope/examplesAreIllustrative": true
+      }
+    },
+    {
+      "name": "nexscope_seo_google_business_reviews",
+      "title": "Google Business Reviews",
+      "description": "Bounded Google business review observations. Fixed US/en standard-priority task; missing review fields remain explicit.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "placeId": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 160
+          },
+          "cid": {
+            "type": "string",
+            "pattern": "^[0-9]{1,20}$"
+          },
+          "keyword": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [],
+        "oneOf": [
+          {
+            "required": [
+              "placeId"
+            ]
+          },
+          {
+            "required": [
+              "cid"
+            ]
+          },
+          {
+            "required": [
+              "keyword"
+            ]
+          }
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "_meta": {
+        "nexscope/billing": {
+          "consumesCredits": true,
+          "instruction": "Check current pricing before execution. Do not automatically retry a paid call."
+        },
+        "nexscope/inputExamples": [
+          {
+            "placeId": "ChIJ0123456789"
+          }
+        ],
+        "nexscope/examplesAreIllustrative": true
+      }
+    },
+    {
+      "name": "nexscope_seo_google_business_updates",
+      "title": "Google Business Updates",
+      "description": "Bounded Google business updates observations. Fixed US/en standard-priority task; no contact details or user-supplied depth.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "placeId": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 160
+          },
+          "cid": {
+            "type": "string",
+            "pattern": "^[0-9]{1,20}$"
+          },
+          "keyword": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [],
+        "oneOf": [
+          {
+            "required": [
+              "placeId"
+            ]
+          },
+          {
+            "required": [
+              "cid"
+            ]
+          },
+          {
+            "required": [
+              "keyword"
+            ]
+          }
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "_meta": {
+        "nexscope/billing": {
+          "consumesCredits": true,
+          "instruction": "Check current pricing before execution. Do not automatically retry a paid call."
+        },
+        "nexscope/inputExamples": [
+          {
+            "cid": "123456789"
+          }
+        ],
+        "nexscope/examplesAreIllustrative": true
+      }
+    },
+    {
+      "name": "nexscope_seo_google_hotel_info",
+      "title": "Google Hotel Info",
+      "description": "Retrieve bounded Nexscope Google Hotel Info results.",
+      "inputSchema": {
+        "properties": {
+          "hotelIdentifier": {
+            "minLength": 1,
+            "maxLength": 256,
+            "type": "string"
+          },
+          "locationCode": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "checkIn": {
+            "type": "string",
+            "format": "date"
+          },
+          "checkOut": {
+            "type": "string",
+            "format": "date"
+          },
+          "adults": {
+            "maximum": 6,
+            "type": "integer",
+            "minimum": 1
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "loadPricesByDates": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "hotelIdentifier",
+          "locationCode",
+          "checkIn",
+          "checkOut",
+          "adults",
+          "currency"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "_meta": {
+        "nexscope/billing": {
+          "consumesCredits": true,
+          "instruction": "Check current pricing before execution. Do not automatically retry a paid call."
+        },
+        "nexscope/inputExamples": [
+          {
+            "hotelIdentifier": "ChoIpLCr95T4krHzARoNL2cvMTFiNjM2N25wZhAB",
+            "locationCode": 1023191,
+            "checkIn": "2026-12-23",
+            "checkOut": "2026-12-25",
+            "adults": 2,
+            "currency": "USD",
+            "loadPricesByDates": true
+          }
+        ],
+        "nexscope/examplesAreIllustrative": true
+      }
+    },
+    {
+      "name": "nexscope_seo_google_hotels_search",
+      "title": "Google Hotels Search",
+      "description": "Retrieve bounded Nexscope Google Hotels Search results.",
+      "inputSchema": {
+        "properties": {
+          "keyword": {
+            "minLength": 1,
+            "maxLength": 256,
+            "type": "string"
+          },
+          "locationCode": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "checkIn": {
+            "type": "string",
+            "format": "date"
+          },
+          "checkOut": {
+            "type": "string",
+            "format": "date"
+          },
+          "adults": {
+            "maximum": 6,
+            "type": "integer",
+            "minimum": 1
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          }
+        },
+        "type": "object",
+        "required": [
+          "keyword",
+          "locationCode",
+          "checkIn",
+          "checkOut",
+          "adults",
+          "currency"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "_meta": {
+        "nexscope/billing": {
+          "consumesCredits": true,
+          "instruction": "Check current pricing before execution. Do not automatically retry a paid call."
+        },
+        "nexscope/inputExamples": [
+          {
+            "keyword": "hotels in New York",
+            "locationCode": 1023191,
+            "checkIn": "2026-12-23",
+            "checkOut": "2026-12-25",
+            "adults": 2,
+            "currency": "USD"
           }
         ],
         "nexscope/examplesAreIllustrative": true
@@ -79166,6 +79725,42 @@
       }
     },
     {
+      "name": "nexscope_seo_naver_serp",
+      "title": "NAVER Organic SERP",
+      "description": "Bounded naver organic search results with observed ranking and source URLs. Fixed market, standard priority, one task and at most eight reads.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "keyword"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "_meta": {
+        "nexscope/billing": {
+          "consumesCredits": true,
+          "instruction": "Check current pricing before execution. Do not automatically retry a paid call."
+        },
+        "nexscope/inputExamples": [
+          {
+            "keyword": "책상 조명"
+          }
+        ],
+        "nexscope/examplesAreIllustrative": true
+      }
+    },
+    {
       "name": "nexscope_seo_page_backlink_composition",
       "title": "Page Backlink Composition",
       "description": "Bounded domain and page rank values from the Nexscope backlink index. Independently callable bulk interface sharing source facts with backlink overview. No new independent authority fact is claimed. Unknown costs remain unapproved. No pagination or extra lookup.",
@@ -79741,6 +80336,55 @@
       }
     },
     {
+      "name": "nexscope_seo_serp_ai_summary",
+      "title": "SERP AI Summary",
+      "description": "Retrieve bounded Nexscope SERP AI Summary results.",
+      "inputSchema": {
+        "oneOf": [
+          {
+            "required": [
+              "taskId"
+            ]
+          },
+          {
+            "required": [
+              "sourceCallId"
+            ]
+          }
+        ],
+        "required": [],
+        "additionalProperties": false,
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sourceCallId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "_meta": {
+        "nexscope/billing": {
+          "consumesCredits": true,
+          "instruction": "Check current pricing before execution. Do not automatically retry a paid call."
+        },
+        "nexscope/inputExamples": [
+          {
+            "sourceCallId": "22222222-2222-4222-8222-222222222222"
+          }
+        ],
+        "nexscope/examplesAreIllustrative": true
+      }
+    },
+    {
       "name": "nexscope_seo_serp_competitors",
       "title": "Organic Keyword Set Competitors",
       "description": "Organic Keyword Set Competitors. Bounded Nexscope database facts with explicit missing evidence. One fixed task; no pagination. Missing values are not zero. Prices and publication are unapproved. Successful owner-only results remain available in call history. Seven-day source-freshness rules apply only to dependent requests.",
@@ -79797,6 +80441,42 @@
               "shoes",
               "boots"
             ]
+          }
+        ],
+        "nexscope/examplesAreIllustrative": true
+      }
+    },
+    {
+      "name": "nexscope_seo_seznam_serp",
+      "title": "SEZNAM Organic SERP",
+      "description": "Bounded seznam organic search results with observed ranking and source URLs. Fixed market, standard priority, one task and at most eight reads.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "keyword"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "_meta": {
+        "nexscope/billing": {
+          "consumesCredits": true,
+          "instruction": "Check current pricing before execution. Do not automatically retry a paid call."
+        },
+        "nexscope/inputExamples": [
+          {
+            "keyword": "stolní lampa"
           }
         ],
         "nexscope/examplesAreIllustrative": true
@@ -79880,6 +80560,47 @@
         "nexscope/inputExamples": [
           {
             "keyword": "Reusable packaging"
+          }
+        ],
+        "nexscope/examplesAreIllustrative": true
+      }
+    },
+    {
+      "name": "nexscope_seo_shopping_reviews",
+      "title": "Google Shopping Reviews",
+      "description": "Bounded reviews for a product selected from your Shopping Products result. Fixed US/en and depth ten. A fresh owner-bound product reference is required.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "productRef": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "task_id",
+          "productRef"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "_meta": {
+        "nexscope/billing": {
+          "consumesCredits": true,
+          "instruction": "Check current pricing before execution. Do not automatically retry a paid call."
+        },
+        "nexscope/inputExamples": [
+          {
+            "task_id": "22222222-2222-4222-8222-222222222222",
+            "productRef": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
           }
         ],
         "nexscope/examplesAreIllustrative": true
@@ -80206,6 +80927,238 @@
         "nexscope/inputExamples": [
           {
             "limit": 2
+          }
+        ],
+        "nexscope/examplesAreIllustrative": true
+      }
+    },
+    {
+      "name": "nexscope_seo_tripadvisor_reviews",
+      "title": "Tripadvisor Reviews",
+      "description": "Retrieve bounded Nexscope Tripadvisor Reviews results.",
+      "inputSchema": {
+        "properties": {
+          "urlPath": {
+            "minLength": 1,
+            "maxLength": 256,
+            "type": "string"
+          },
+          "locationCode": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "languageCode": {
+            "type": "string",
+            "pattern": "^[a-z]{2}$"
+          }
+        },
+        "type": "object",
+        "required": [
+          "urlPath",
+          "locationCode"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "_meta": {
+        "nexscope/billing": {
+          "consumesCredits": true,
+          "instruction": "Check current pricing before execution. Do not automatically retry a paid call."
+        },
+        "nexscope/inputExamples": [
+          {
+            "urlPath": "/Hotel_Review-g60763-d23462501-Reviews-Example.html",
+            "locationCode": 1023191
+          }
+        ],
+        "nexscope/examplesAreIllustrative": true
+      }
+    },
+    {
+      "name": "nexscope_seo_tripadvisor_search",
+      "title": "Tripadvisor Search",
+      "description": "Retrieve bounded Nexscope Tripadvisor Search results.",
+      "inputSchema": {
+        "properties": {
+          "keyword": {
+            "minLength": 1,
+            "maxLength": 256,
+            "type": "string"
+          },
+          "locationCode": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "type": "object",
+        "required": [
+          "keyword",
+          "locationCode"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "_meta": {
+        "nexscope/billing": {
+          "consumesCredits": true,
+          "instruction": "Check current pricing before execution. Do not automatically retry a paid call."
+        },
+        "nexscope/inputExamples": [
+          {
+            "keyword": "hotels",
+            "locationCode": 1023191
+          }
+        ],
+        "nexscope/examplesAreIllustrative": true
+      }
+    },
+    {
+      "name": "nexscope_seo_trustpilot_reviews",
+      "title": "Trustpilot Business Reviews",
+      "description": "Recent Trustpilot reviews for one business domain, with observed text, rating and time. Fixed 20-review depth and standard-priority asynchronous task.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 253
+          }
+        },
+        "required": [
+          "domain"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "_meta": {
+        "nexscope/billing": {
+          "consumesCredits": true,
+          "instruction": "Check current pricing before execution. Do not automatically retry a paid call."
+        },
+        "nexscope/inputExamples": [
+          {
+            "domain": "example.com"
+          }
+        ],
+        "nexscope/examplesAreIllustrative": true
+      }
+    },
+    {
+      "name": "nexscope_seo_trustpilot_search",
+      "title": "Trustpilot Business Search",
+      "description": "Search Trustpilot business profiles with bounded rating and review-count observations. One standard-priority task and at most eight fixed reads; missing observations are explicit.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "keyword"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "_meta": {
+        "nexscope/billing": {
+          "consumesCredits": true,
+          "instruction": "Check current pricing before execution. Do not automatically retry a paid call."
+        },
+        "nexscope/inputExamples": [
+          {
+            "keyword": "Example Coffee"
+          }
+        ],
+        "nexscope/examplesAreIllustrative": true
+      }
+    },
+    {
+      "name": "nexscope_seo_web_brand_mentions",
+      "title": "Web Brand Mentions",
+      "description": "Bounded Web Brand Mentions observations. One Live request and fixed result limit; upstream costs remain unapproved.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          }
+        },
+        "required": [
+          "keyword"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "_meta": {
+        "nexscope/billing": {
+          "consumesCredits": true,
+          "instruction": "Check current pricing before execution. Do not automatically retry a paid call."
+        },
+        "nexscope/inputExamples": [
+          {
+            "keyword": "Example Coffee"
+          }
+        ],
+        "nexscope/examplesAreIllustrative": true
+      }
+    },
+    {
+      "name": "nexscope_seo_yahoo_serp",
+      "title": "YAHOO Organic SERP",
+      "description": "Bounded yahoo organic search results with observed ranking and source URLs. Fixed market, standard priority, one task and at most eight reads.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "keyword"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "_meta": {
+        "nexscope/billing": {
+          "consumesCredits": true,
+          "instruction": "Check current pricing before execution. Do not automatically retry a paid call."
+        },
+        "nexscope/inputExamples": [
+          {
+            "keyword": "standing desk"
           }
         ],
         "nexscope/examplesAreIllustrative": true
@@ -85564,6 +86517,60 @@
         ],
         "nexscope/examplesAreIllustrative": true
       }
+    },
+    {
+      "name": "social_github_repository_search",
+      "title": "GitHub Repository Search",
+      "description": "Search public GitHub repositories by keyword. Returns one page of repository metadata, GitHub’s reported match count, and whether more results or incomplete results are available. 10 Nexscope credits per completed lookup, including valid empty results. Failed and rate-limited requests are not charged.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "\\S",
+            "description": "Search keywords or GitHub repository search qualifiers."
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 1,
+            "description": "One-based page. GitHub exposes the first 1,000 matches."
+          },
+          "pageSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 10,
+            "description": "Maximum repositories returned per call."
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "_meta": {
+        "nexscope/billing": {
+          "consumesCredits": true,
+          "instruction": "Check current pricing before execution. Do not automatically retry a paid call."
+        },
+        "nexscope/inputExamples": [
+          {
+            "page": 1,
+            "query": "shopify theme",
+            "pageSize": 10
+          }
+        ],
+        "nexscope/examplesAreIllustrative": true
+      }
     }
   ],
   "incrementalUpdates": [
@@ -85780,6 +86787,66 @@
         "nexscope_amazon_sp_api_reports_getreportdocument",
         "nexscope_amazon_sp_api_reports_getreports",
         "nexscope_amazon_sp_api_uploads_createuploaddestinat_fdd522c9493a"
+      ]
+    },
+    {
+      "observedAt": "2026-11-30T10:12:54.916739+00:00",
+      "source": "https://api.nexscope.ai/api/skill-api/v1/api-docs",
+      "scope": "22 production API Docs entries for 443, projected using the deployed MCP schema mapping",
+      "snapshotSha256": "64a037f724d0b11a19d43792b310f2581bfdbb2c4b5559d4372e70200cdab007",
+      "backendRevision": "8d4502b9ea193bc2f316e9df003a3b78cd7dc3ac",
+      "coverageDiff": {
+        "before": 735,
+        "after": 757,
+        "added": [
+          "nexscope_seo_baidu_serp",
+          "nexscope_seo_bing_serp",
+          "nexscope_seo_domain_technologies",
+          "nexscope_seo_domain_whois",
+          "nexscope_seo_domains_by_technology",
+          "nexscope_seo_google_business_extended_reviews",
+          "nexscope_seo_google_business_info",
+          "nexscope_seo_google_business_reviews",
+          "nexscope_seo_google_business_updates",
+          "nexscope_seo_google_hotel_info",
+          "nexscope_seo_google_hotels_search",
+          "nexscope_seo_naver_serp",
+          "nexscope_seo_serp_ai_summary",
+          "nexscope_seo_seznam_serp",
+          "nexscope_seo_shopping_reviews",
+          "nexscope_seo_tripadvisor_reviews",
+          "nexscope_seo_tripadvisor_search",
+          "nexscope_seo_trustpilot_reviews",
+          "nexscope_seo_trustpilot_search",
+          "nexscope_seo_web_brand_mentions",
+          "nexscope_seo_yahoo_serp",
+          "social_github_repository_search"
+        ],
+        "removed": []
+      },
+      "tools": [
+        "nexscope_seo_baidu_serp",
+        "nexscope_seo_bing_serp",
+        "nexscope_seo_domain_technologies",
+        "nexscope_seo_domain_whois",
+        "nexscope_seo_domains_by_technology",
+        "nexscope_seo_google_business_extended_reviews",
+        "nexscope_seo_google_business_info",
+        "nexscope_seo_google_business_reviews",
+        "nexscope_seo_google_business_updates",
+        "nexscope_seo_google_hotel_info",
+        "nexscope_seo_google_hotels_search",
+        "nexscope_seo_naver_serp",
+        "nexscope_seo_serp_ai_summary",
+        "nexscope_seo_seznam_serp",
+        "nexscope_seo_shopping_reviews",
+        "nexscope_seo_tripadvisor_reviews",
+        "nexscope_seo_tripadvisor_search",
+        "nexscope_seo_trustpilot_reviews",
+        "nexscope_seo_trustpilot_search",
+        "nexscope_seo_web_brand_mentions",
+        "nexscope_seo_yahoo_serp",
+        "social_github_repository_search"
       ]
     }
   ]
