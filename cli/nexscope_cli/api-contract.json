@@ -44,7 +44,7 @@
   },
   "toolCatalog": {
     "resource": "tools.json",
-    "sha256": "023776a2d480f7ba9c558a758a5be3bd03e372393d21f0d74556a1827e1c740f",
+    "sha256": "e012c2df7887d982fddd410b96250e38549244a0fa1edb29a3332684f507af49",
     "count": 777,
     "source": "https://test-claw-callback.nexscope.ai",
     "publicDocs": "/api/skill-api/v1/api-docs",
@@ -240,6 +240,29 @@
         },
         "tools": [
           "nexscope_chrome_ux_report"
+        ]
+      },
+      {
+        "observedAt": "2026-12-08T10:42:46Z",
+        "source": "https://api.nexscope.ai/api/skill-api/v1/api-docs",
+        "snapshotSha256": "cfd5aa15fa56df48bb684f5618ce0d822e7062508559110e08e2efdfd66fec14",
+        "openApiSource": "https://api.nexscope.ai/openapi.json",
+        "openApiSha256": "e8f77ca8acfab03fc179d865e7cff8b1935c65d230028ede3196c8ed41b1de76",
+        "scope": "Scoped patent search, patent image search, and Mercado Libre contract reconciliation from production API Docs and OpenAPI.",
+        "coverageDiff": {
+          "before": 777,
+          "after": 777,
+          "added": [],
+          "removed": []
+        },
+        "tools": [
+          "nexscope_data_mercado_product_selection",
+          "nexscope_data_zy_patent_image_search",
+          "nexscope_data_zy_query_search_patent",
+          "nexscope_mercado_product_selection",
+          "nexscope_patent_search",
+          "nexscope_zhihuiya_patent_image_search",
+          "nexscope_zhihuiya_utility_patent_image_search"
         ]
       }
     ]
@@ -3894,13 +3917,13 @@
     "nexscope_data_mercado_product_selection": {
       "transport": "POST /api/skill-api/v2/mcp tools/call",
       "tool": "nexscope_data_mercado_product_selection",
-      "inputSchemaSha256": "798b462b572dede893dcb1a8668bb68ee79b0b44b862b8ef245f68fcead76e56",
+      "inputSchemaSha256": "86e9b4938fa9235fbc7d3660b1a91f7f4d407045b93b5e3f206990a6e4abb028",
       "schemaResource": "tools.json",
       "verification": "discovery-schema-and-mock-dispatch; no live business acceptance",
       "publicEndpoint": "/mercado/productSelection",
       "skill": "data-mercado-product-selection",
       "slug": "data-mercado-product-selection",
-      "publicRequestSchemaSha256": "798b462b572dede893dcb1a8668bb68ee79b0b44b862b8ef245f68fcead76e56",
+      "publicRequestSchemaSha256": "1c0a2b318396c358d04b4185aa1152025ac6820d0e38dc8c079d1c7c3259c696",
       "publicResponseSchemaSha256": "ce4951f8d71d64f87b97e60e39b32e9348822a54aa7660d5095f514609076a06",
       "registeredInProductionDocs": true
     },
@@ -4596,26 +4619,26 @@
     "nexscope_data_zy_patent_image_search": {
       "transport": "POST /api/skill-api/v2/mcp tools/call",
       "tool": "nexscope_data_zy_patent_image_search",
-      "inputSchemaSha256": "7eeac5cb3c14c1c0338ab427e3c4134c097acd64ad53c440ed493d0888bfa2af",
+      "inputSchemaSha256": "505bd930a994cecc6aae3d80602072e859cce749537f77ab24a1c6f55775747e",
       "schemaResource": "tools.json",
       "verification": "discovery-schema-and-mock-dispatch; no live business acceptance",
       "publicEndpoint": "/zy/patentImageSearch",
       "skill": "data-zy-patent-image-search",
       "slug": "data-zy-patent-image-search",
-      "publicRequestSchemaSha256": "7eeac5cb3c14c1c0338ab427e3c4134c097acd64ad53c440ed493d0888bfa2af",
+      "publicRequestSchemaSha256": "35e3c54a149c78e69f1377e2874f353a03993cecad6b3cf5b02ab1836dd2387b",
       "publicResponseSchemaSha256": "2a58534f021b89bc6470e34311282545ae6e8742099999d9a36a662d6e25cad2",
       "registeredInProductionDocs": true
     },
     "nexscope_data_zy_query_search_patent": {
       "transport": "POST /api/skill-api/v2/mcp tools/call",
       "tool": "nexscope_data_zy_query_search_patent",
-      "inputSchemaSha256": "3c0b036bd9c81a1e9318fe5977b07bd1fabf165e623383043f565e938723f5f9",
+      "inputSchemaSha256": "bdc2938b33cbf2438113f5106b4badcfb6ae714801ae63a00bd1b6e3d8aeb6ad",
       "schemaResource": "tools.json",
       "verification": "discovery-schema-and-mock-dispatch; no live business acceptance",
       "publicEndpoint": "/zy/querySearchPatent",
       "skill": "data-zy-query-search-patent",
       "slug": "data-zy-query-search-patent",
-      "publicRequestSchemaSha256": "3c0b036bd9c81a1e9318fe5977b07bd1fabf165e623383043f565e938723f5f9",
+      "publicRequestSchemaSha256": "160a9c2cf5cd903cacb64df1af144bab09bf37f7fa8e1111975f6fa7f8b3f358",
       "publicResponseSchemaSha256": "900768b3f86811ffb5b349d2f2198b51d2adeccd7ac9e3fa65518eff21211580",
       "registeredInProductionDocs": true
     },
@@ -5136,13 +5159,13 @@
     "nexscope_mercado_product_selection": {
       "transport": "POST /api/skill-api/v2/mcp tools/call",
       "tool": "nexscope_mercado_product_selection",
-      "inputSchemaSha256": "bcde762c71408d3570b92c620afa56bde1b2093099937f20119f561021f1d1dd",
+      "inputSchemaSha256": "13f61b8639626ca0a308e787586dacdfb19d0ba99cf3570a70e419b0a3a811ea",
       "schemaResource": "tools.json",
       "verification": "discovery-schema-and-mock-dispatch; no live business acceptance",
       "publicEndpoint": "/api/skill-api/v1/skills/mercado-product-selection/run",
       "skill": "ecommerce.mercado-product-selection",
       "slug": "mercado-product-selection",
-      "publicRequestSchemaSha256": "11a730e8c5c047a5f3ea8286aa2be9006051ca7e441fc370b556a2a6a3e4b1a7",
+      "publicRequestSchemaSha256": "67f652ff9b15e230adc3fb400b0d32a8f265a2b2accf52bda0988957b40102ff",
       "publicResponseSchemaSha256": "0aa500881833fcc97c21de722e3d143b8be1031b33e5b9d427e8727cae8c8b91",
       "registeredInProductionDocs": true
     },
@@ -5604,14 +5627,14 @@
     "nexscope_patent_search": {
       "transport": "POST /api/skill-api/v2/mcp tools/call",
       "tool": "nexscope_patent_search",
-      "inputSchemaSha256": "f1a0ee9f541d1ee6bac188cc6dc6d1fa8e7b1cbfdd30cb4200b7055e33d12e2d",
+      "inputSchemaSha256": "c5c0bad54e287fc8eba2cb06a045fa11c55780ba59c8539bae8aa95f0f6c2267",
       "schemaResource": "tools.json",
       "verification": "discovery-schema-and-mock-dispatch; no live business acceptance",
       "publicEndpoint": "/api/skill-api/v1/skills/patent-search/run",
       "skill": "ecommerce.patent-search-api",
       "slug": "patent-search",
-      "publicRequestSchemaSha256": "ec0d9ee0d22dfc6d8b0d8ec1b9cad355957621d3f6435c2ecb00fc1f4e561824",
-      "publicResponseSchemaSha256": "a589b5d35e91fce91151351d9abee6aca6d87199a76e55e581f336c7db3c7e46",
+      "publicRequestSchemaSha256": "39afbd4ccec99887f9f524ad431ce3c1d58cb41b44267a0e789becf1cf12e4b9",
+      "publicResponseSchemaSha256": "ca3689f3e7a0b0c6c9b5e597468cca0b104906bdb07998430fa2b7c292613662",
       "registeredInProductionDocs": true
     },
     "nexscope_patent_title_abstract_translation": {
@@ -7498,28 +7521,28 @@
     "nexscope_zhihuiya_patent_image_search": {
       "transport": "POST /api/skill-api/v2/mcp tools/call",
       "tool": "nexscope_zhihuiya_patent_image_search",
-      "inputSchemaSha256": "8ea08255299e86d5f1249954438f6f349f5a80894a8d4aade1250604d9e5a3a5",
+      "inputSchemaSha256": "e3f94b20af8b75553fd803d1c8b53de43c58dba7ecd54588f43f4542e6f1fa4f",
       "schemaResource": "tools.json",
       "verification": "discovery-schema-and-mock-dispatch; no live business acceptance",
       "publicEndpoint": "/api/skill-api/v1/skills/zhihuiya-patent-image-search/run",
       "skill": "ecommerce.zhihuiya-patent-image-search",
       "slug": "zhihuiya-patent-image-search",
-      "publicRequestSchemaSha256": "fdaae54600959c15268e76560dab0ab9d7b71ce7a3a1e900b49d59f2f8da7e49",
+      "publicRequestSchemaSha256": "46aa1e1c695fc89d6752ab73e50284d18b54f255f10b7b71c9440b3efe8f0194",
       "publicResponseSchemaSha256": "8c1d8ae44d145493cfdfa5c667a9d222ae473999c8b26adcc094b901fd9892cb",
       "registeredInProductionDocs": true
     },
     "nexscope_zhihuiya_utility_patent_image_search": {
       "transport": "POST /api/skill-api/v2/mcp tools/call",
       "tool": "nexscope_zhihuiya_utility_patent_image_search",
-      "inputSchemaSha256": "4070a2d05065444ceb0800e9b2032f3fcbc0d10343f22868a18c86b36efa0d00",
+      "inputSchemaSha256": "982e4063dac0b25fdff84062d6024d756a5b823d4e424941367127b7ae83d027",
       "schemaResource": "tools.json",
-      "verification": "discovery-schema-and-mock-dispatch; no live business acceptance",
+      "verification": "historical alias retained; standalone utility-model slug withdrawn from production discovery",
       "publicEndpoint": "/api/skill-api/v1/skills/zhihuiya-utility-patent-image-search/run",
       "skill": "ecommerce.zhihuiya-utility-patent-image-search",
       "slug": "zhihuiya-utility-patent-image-search",
       "publicRequestSchemaSha256": "af505f26d1775af00f654c779f48e58cf05ff73afe21f23600e8a3d087913eb2",
       "publicResponseSchemaSha256": "8c1d8ae44d145493cfdfa5c667a9d222ae473999c8b26adcc094b901fd9892cb",
-      "registeredInProductionDocs": true
+      "registeredInProductionDocs": false
     },
     "nexscope_woocommerce_product_attribute_detail": {
       "transport": "POST /api/skill-api/v2/mcp tools/call",

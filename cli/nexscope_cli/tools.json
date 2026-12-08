@@ -2,7 +2,7 @@
   "schemaVersion": "nexscope.tools.v1",
   "source": "https://test-claw-callback.nexscope.ai",
   "fetchedAt": "2026-10-26T13:38:34.013731+00:00",
-  "sha256": "023776a2d480f7ba9c558a758a5be3bd03e372393d21f0d74556a1827e1c740f",
+  "sha256": "e012c2df7887d982fddd410b96250e38549244a0fa1edb29a3332684f507af49",
   "tools": [
     {
       "name": "nexscope_1688_product_billboard",
@@ -62536,7 +62536,32 @@
         "properties": {
           "toolName": {
             "type": "string",
-            "description": "One of 24 Meike multi-tool names, see table below."
+            "description": "Exact name of one of the 23 Mercado Libre operations.",
+            "enum": [
+              "catalogHistory",
+              "catalogInfo",
+              "catalogSearch",
+              "categorySearch",
+              "categorySmallSearch",
+              "itemHistory",
+              "itemInfo",
+              "itemSearch",
+              "keywordDateSearch",
+              "keywordMonthSearch",
+              "keywordReverse",
+              "rateInfo",
+              "reviewSearch",
+              "sellerSearch",
+              "trendBrandTopBrand",
+              "trendBrandTopItem",
+              "trendBrandTopSeller",
+              "trendNewItems",
+              "trendPrice",
+              "trendSale",
+              "trendSoldHis",
+              "trendStatistical",
+              "trendStoreInventoryType"
+            ]
           },
           "arguments": {
             "type": "object",
@@ -67608,7 +67633,7 @@
     {
       "name": "nexscope_data_zy_patent_image_search",
       "title": "Patent Intelligence ZY: patent Image Search API",
-      "description": "Patent Intelligence ZY: patent Image Search API.",
+      "description": "Find visually similar design and utility model patents from an image URL.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -67618,11 +67643,21 @@
           },
           "patentType": {
             "type": "string",
-            "description": "Patent type: `D` (appearance patent) or `U` (utility model patent); the utility model skill uses `U` permanently."
+            "description": "Use D for design patents or U for utility model patents.",
+            "enum": [
+              "D",
+              "U"
+            ]
           },
           "model": {
             "type": "integer",
-            "description": "Appearance patents: `1` (intelligent Lenovo, recommended), `2` (search this picture); utility models: `3` (matching shape), `4` (matching shape/pattern/color, recommended)."
+            "description": "Required for D: 1 (smart association) or 2 (search this image). For U: 3 (match shape) or 4 (match shape, pattern, and color), default 4.",
+            "enum": [
+              1,
+              2,
+              3,
+              4
+            ]
           },
           "country": {
             "type": "string",
@@ -67720,10 +67755,46 @@
         },
         "required": [
           "url",
-          "patentType",
-          "model"
+          "patentType"
         ],
-        "additionalProperties": true
+        "additionalProperties": true,
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "patentType"
+              ],
+              "properties": {
+                "patentType": {
+                  "const": "D"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "model"
+              ],
+              "properties": {
+                "model": {
+                  "enum": [
+                    1,
+                    2
+                  ]
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "model": {
+                  "enum": [
+                    3,
+                    4
+                  ]
+                }
+              }
+            }
+          }
+        ]
       },
       "annotations": {
         "readOnlyHint": false,
@@ -67771,10 +67842,33 @@
           },
           "sort": {
             "type": "array",
-            "description": "Array of sorting conditions, each element is `{field, order}`; `field`: `PBDT_YEARMONTHDAY`, `APD_YEARMONTHDAY`, `ISD`, `SCORE`; `order`: `DESC` or `ASC`.",
+            "description": "Optional sort rules. Each item needs a field (PBDT_YEARMONTHDAY, APD_YEARMONTHDAY, ISD or SCORE) and an order (DESC or ASC).",
             "items": {
-              "type": "object"
-            }
+              "type": "object",
+              "required": [
+                "field",
+                "order"
+              ],
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "enum": [
+                    "PBDT_YEARMONTHDAY",
+                    "APD_YEARMONTHDAY",
+                    "ISD",
+                    "SCORE"
+                  ]
+                },
+                "order": {
+                  "type": "string",
+                  "enum": [
+                    "DESC",
+                    "ASC"
+                  ]
+                }
+              }
+            },
+            "example": []
           },
           "stemming": {
             "type": "integer",
@@ -71717,7 +71811,7 @@
         "properties": {
           "toolName": {
             "type": "string",
-            "description": "Exact Mercado tool name.",
+            "description": "Exact name of one of the 23 Mercado Libre operations.",
             "example": "categorySearch",
             "enum": [
               "catalogHistory",
@@ -71731,7 +71825,6 @@
               "keywordDateSearch",
               "keywordMonthSearch",
               "keywordReverse",
-              "myUsage",
               "rateInfo",
               "reviewSearch",
               "sellerSearch",
@@ -71758,7 +71851,6 @@
                 "keywordDateSearch",
                 "keywordMonthSearch",
                 "keywordReverse",
-                "myUsage",
                 "rateInfo",
                 "reviewSearch",
                 "sellerSearch",
@@ -74546,8 +74638,33 @@
           },
           "sort": {
             "type": "array",
-            "description": "Sort entries {field, order}; field is PBDT_YEARMONTHDAY, APD_YEARMONTHDAY, ISD or SCORE; order is DESC or ASC.",
-            "example": []
+            "description": "Optional sort rules. Each item needs a field (PBDT_YEARMONTHDAY, APD_YEARMONTHDAY, ISD or SCORE) and an order (DESC or ASC).",
+            "example": [],
+            "items": {
+              "type": "object",
+              "required": [
+                "field",
+                "order"
+              ],
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "enum": [
+                    "PBDT_YEARMONTHDAY",
+                    "APD_YEARMONTHDAY",
+                    "ISD",
+                    "SCORE"
+                  ]
+                },
+                "order": {
+                  "type": "string",
+                  "enum": [
+                    "DESC",
+                    "ASC"
+                  ]
+                }
+              }
+            }
           },
           "stemming": {
             "type": "integer",
@@ -87752,7 +87869,7 @@
     {
       "name": "nexscope_zhihuiya_patent_image_search",
       "title": "Nexscope Patent Image Search",
-      "description": "Perform visual similarity search for design patents using an image URL, with filtering by country, legal status, date ranges, Locarno classification, and assignee. Supports design patent types only (type D). Relevant user requests include patent image search, design patent search, search patent by image, visual patent lookup, patent similarity detection, patent image matching, or design patent infringement check. For utility model patents, use ecommerce.zhihuiya-utility-patent-image-search instead.",
+      "description": "Find visually similar design and utility model patents from an image URL.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -87763,13 +87880,23 @@
           },
           "patentType": {
             "type": "string",
-            "description": "Patent type D for a design patent; this skill uses D. Gateway default: D",
-            "example": "D"
+            "description": "Use D for design patents or U for utility model patents.",
+            "example": "D",
+            "enum": [
+              "D",
+              "U"
+            ]
           },
           "model": {
             "type": "integer",
-            "description": "Image-search model. Design patents: 1 (smart association, recommended) or 2 (search this image). Utility model patents: 3 (match shape) or 4 (match shape, pattern, and color; recommended)",
-            "example": 1
+            "description": "Required for D: 1 (smart association) or 2 (search this image). For U: 3 (match shape) or 4 (match shape, pattern, and color), default 4.",
+            "example": 1,
+            "enum": [
+              1,
+              2,
+              3,
+              4
+            ]
           },
           "country": {
             "type": "string",
@@ -87879,10 +88006,46 @@
         },
         "required": [
           "url",
-          "patentType",
-          "model"
+          "patentType"
         ],
-        "additionalProperties": true
+        "additionalProperties": true,
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "patentType"
+              ],
+              "properties": {
+                "patentType": {
+                  "const": "D"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "model"
+              ],
+              "properties": {
+                "model": {
+                  "enum": [
+                    1,
+                    2
+                  ]
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "model": {
+                  "enum": [
+                    3,
+                    4
+                  ]
+                }
+              }
+            }
+          }
+        ]
       },
       "annotations": {
         "readOnlyHint": false,
@@ -87913,7 +88076,7 @@
     {
       "name": "nexscope_zhihuiya_utility_patent_image_search",
       "title": "Nexscope Utility Patent Image Search",
-      "description": "Perform visual similarity search for utility model patents using an image URL, with filtering by country, legal status, date ranges, and assignee. Supports utility model patents only (type U) with shape-only or shape+pattern+color matching models. Relevant user requests include utility patent image search, utility model patent search, utility patent infringement check, product structure patent search, or utility model visual search. For design patents, use ecommerce.zhihuiya-patent-image-search instead.",
+      "description": "Historical utility-model tool name. For current discovery, use Patent Image Search with patentType U.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -87924,13 +88087,21 @@
           },
           "patentType": {
             "type": "string",
-            "description": "Patent type: U for a utility model patent. Default: U",
-            "example": "U"
+            "description": "Use U for a utility model patent.",
+            "example": "U",
+            "enum": [
+              "U"
+            ]
           },
           "model": {
             "type": "integer",
-            "description": "Image-search model. Design patents: 1 (smart association, recommended) or 2 (search this image). Utility model patents: 3 (match shape) or 4 (match shape, pattern, and color; recommended)",
-            "example": 4
+            "description": "3 matches shape. The default 4 matches shape, pattern, and color.",
+            "example": 4,
+            "enum": [
+              3,
+              4
+            ],
+            "default": 4
           },
           "country": {
             "type": "string",
@@ -88040,8 +88211,7 @@
         },
         "required": [
           "url",
-          "patentType",
-          "model"
+          "patentType"
         ],
         "additionalProperties": true
       },
@@ -88477,6 +88647,29 @@
       },
       "tools": [
         "nexscope_chrome_ux_report"
+      ]
+    },
+    {
+      "observedAt": "2026-12-08T10:42:46Z",
+      "source": "https://api.nexscope.ai/api/skill-api/v1/api-docs",
+      "snapshotSha256": "cfd5aa15fa56df48bb684f5618ce0d822e7062508559110e08e2efdfd66fec14",
+      "openApiSource": "https://api.nexscope.ai/openapi.json",
+      "openApiSha256": "e8f77ca8acfab03fc179d865e7cff8b1935c65d230028ede3196c8ed41b1de76",
+      "scope": "Scoped patent search, patent image search, and Mercado Libre contract reconciliation from production API Docs and OpenAPI.",
+      "coverageDiff": {
+        "before": 777,
+        "after": 777,
+        "added": [],
+        "removed": []
+      },
+      "tools": [
+        "nexscope_data_mercado_product_selection",
+        "nexscope_data_zy_patent_image_search",
+        "nexscope_data_zy_query_search_patent",
+        "nexscope_mercado_product_selection",
+        "nexscope_patent_search",
+        "nexscope_zhihuiya_patent_image_search",
+        "nexscope_zhihuiya_utility_patent_image_search"
       ]
     }
   ]
