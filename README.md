@@ -105,7 +105,7 @@ MCP `tools` command, not local media generation or a dedicated CLI video editor.
 For asynchronous generation, submitting a request is only the first step;
 inspect its status and use the corresponding result-retrieval tool.
 
-Version **0.1.7** bundles a snapshot of **776 registered MCP tools** across
+The current source bundles a snapshot of **777 registered MCP tools** across
 commerce research, advertising, SEO, patents, creative generation, result
 retrieval, and workflow helpers. Live availability depends on the connected
 server and account; catalog inclusion does not certify live acceptance.

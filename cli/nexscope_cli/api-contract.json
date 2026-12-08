@@ -44,8 +44,8 @@
   },
   "toolCatalog": {
     "resource": "tools.json",
-    "sha256": "4e29ea5b5b47773b28978abbfe5b411370beccd4ac032e82595c48a83b85dbcc",
-    "count": 776,
+    "sha256": "023776a2d480f7ba9c558a758a5be3bd03e372393d21f0d74556a1827e1c740f",
+    "count": 777,
     "source": "https://test-claw-callback.nexscope.ai",
     "publicDocs": "/api/skill-api/v1/api-docs",
     "liveContractCheck": "tools/list before each invocation; selected origin only",
@@ -223,6 +223,23 @@
           "nexscope_ruiguan_trademark_graphic_detection",
           "nexscope_text_trademark_detector",
           "nexscope_utility_patent_detector"
+        ]
+      },
+      {
+        "observedAt": "2026-12-08T01:51:55Z",
+        "source": "https://api.nexscope.ai/api/skill-api/v2/mcp",
+        "scope": "Chrome UX Report added from production tools/list and public API Docs.",
+        "snapshotSha256": "22ad68f4879eb0afa08029300452151101d4ab4c8dd14669e7898b07e5086cdf",
+        "coverageDiff": {
+          "before": 776,
+          "after": 777,
+          "added": [
+            "nexscope_chrome_ux_report"
+          ],
+          "removed": []
+        },
+        "tools": [
+          "nexscope_chrome_ux_report"
         ]
       }
     ]
@@ -10992,6 +11009,19 @@
       "slug": "data-youtube-engagement-stats",
       "publicRequestSchemaSha256": "b284b2fd6ccae14fab5d47304137624f2de36450e472faa299d9771dd44144c7",
       "publicResponseSchemaSha256": "734dea5e8298aee4942999387772ccffcd8933674bedff8085caa0acb3e3f661",
+      "registeredInProductionDocs": true
+    },
+    "nexscope_chrome_ux_report": {
+      "transport": "POST /api/skill-api/v2/mcp tools/call",
+      "tool": "nexscope_chrome_ux_report",
+      "inputSchemaSha256": "de48668c59ce7a053cb55bc3ed402cb3497f8ca34bd85d60c87a62dc58f7f314",
+      "schemaResource": "tools.json",
+      "verification": "production MCP tools/list and public API Docs",
+      "publicEndpoint": "/api/skill-api/v1/skills/chrome-ux-report/run",
+      "skill": "chrome-ux-report",
+      "slug": "chrome-ux-report",
+      "publicRequestSchemaSha256": "de48668c59ce7a053cb55bc3ed402cb3497f8ca34bd85d60c87a62dc58f7f314",
+      "publicResponseSchemaSha256": "7097cf7c2f66d7e41c6d87aaf97840882e853e17e65f3b110b40eabfbea0cfaa",
       "registeredInProductionDocs": true
     }
   }

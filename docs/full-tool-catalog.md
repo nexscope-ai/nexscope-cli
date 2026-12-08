@@ -1,6 +1,6 @@
 # Complete tool catalog
 
-The current source snapshot contains **776 MCP tools**. It preserves the
+The current source snapshot contains **777 MCP tools**. It preserves the
 576-tool baseline and adds 159 Amazon Selling Partner API tools from the
 deployed backend contract, plus 22 DataForSEO and GitHub tools and 19 trademark, design and social research entries. The research update also refreshes seven existing tools. The production call checks covered representative
 REST and MCP operations. Discover current availability with your own connection.
@@ -52,6 +52,24 @@ GitHub Repository Search uses the public REST route
 `social_github_repository_search`. A successful search costs 10 credits.
 
 [Request and response examples](https://github.com/nexscope-ai/nexscope-ecommerce-api/commit/5b0da33f5ab040da2fe492a68bbfd3682ca72979).
+
+## Chrome UX Report
+
+```sh
+nexscope tools list --search "chrome ux report"
+nexscope tools describe nexscope_chrome_ux_report
+nexscope tools call nexscope_chrome_ux_report url=https://www.allbirds.com/products/mens-wool-runner-nz-natural-black-blizzard --dry-run
+```
+
+The tool returns mobile p75 LCP, INP and CLS for a public page or its origin,
+with inclusive dates for the 28-day window. Inspect level for URL or ORIGIN.
+A result with measurements costs 10 credits. NO_DATA costs 0 when both lookups
+have no sample. Attribute results to [Google Chrome UX Report](https://developer.chrome.com/docs/crux)
+under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The current source snapshot includes this tool. For a previously installed
+binary, use tools refresh and select the refreshed catalog for discovery.
+[Official MCP documentation](https://www.nexscope.ai/mcp-map/chrome-ux-report?co-from=githubCLI).
 
 ## WooCommerce public store data
 
@@ -137,9 +155,9 @@ declare one. The two packaged comparison adapters additionally map their script
 to the original research route. Missing public bindings remain unknown; the CLI
 never guesses a REST path or claims to bundle every proprietary Skill instruction.
 
-All 776 input schemas are checked, and all names/arguments are exercised through
+All 777 input schemas are checked, and all names/arguments are exercised through
 the injected MCP transport. JSON/SSE framing, pagination, redirects, scope gates,
 business errors, redaction and uncertain-result handling have regressions.
-These checks are not 776 live billable acceptance tests. The previously recorded
+These catalog checks run offline. The previously recorded
 real search `13007`, successful-search continuation and independent billing gates
 remain explicitly unaccepted until verified separately.
